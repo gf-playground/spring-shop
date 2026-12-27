@@ -1,0 +1,31 @@
+spring:
+  application:
+    name: spring-shop
+  datasource:
+    url: ${SHOP_DB_URL:jdbc:postgresql://localhost:5432/shop}
+    username: ${SHOP_DB_USER:shop}
+    password: ${SHOP_DB_PASSWORD:}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+  flyway:
+    locations: classpath:db/migration
+  kafka:
+    bootstrap-servers: ${SHOP_KAFKA_SERVERS:localhost:9092}
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+      properties:
+        spring.json.add.type.headers: false
+
+shop:
+  base-url: ${SHOP_BASE_URL:http://localhost:8080}
+  events:
+    topic: article-events
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
